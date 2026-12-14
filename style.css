@@ -544,7 +544,33 @@ a:focus-visible {
 .more-card .tags { margin-bottom: 12px; }
 .project .links { gap: 0 20px; }
 
-/* 04+: unwritten projects, drawn as a stack of blank sheets under a dashed draft */
+/* 04: two boards joined by their three wires (TX and RX cross over), solo games below */
+.p4-screens { margin-bottom: 32px; }
+.p4-link { display: flex; align-items: center; margin-bottom: 20px; }
+.p4-link .photo { flex: 1 1 0; }
+.p4-screens .photo { aspect-ratio: 5 / 4; }
+.p4-a { margin-bottom: 18px; transform: rotate(-.8deg); }
+.p4-b { margin-top: 18px; transform: rotate(.8deg); }
+.p4-link .tape { width: 44px; }
+.p4-wires { flex: none; width: 28px; height: 60px; }
+.p4-wires path { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.p4-wires path:not(.stroke-accent) { stroke: var(--cream); }
+.p4-solo { display: flex; gap: 14px; width: 78%; margin-left: auto; }
+.p4-solo .photo { flex: 1 1 0; }
+.p4-text .meta { grid-template-columns: 1fr; }
+.p4-note { max-width: 58ch; margin-top: 16px; font-size: 15px; line-height: 1.4; }
+
+/* Easter egg: a blinking terminal cursor after the links opens the games (script.js, games/) */
+.wg-cursor { width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.wg-cursor::before { content: ""; display: block; width: 11px; height: 20px; background: var(--accent); }
+.wg-cursor:hover::before { background: var(--cream); }
+.wg-cursor:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .wg-cursor::before { animation: wg-blink 1.1s steps(1) infinite; }
+}
+@keyframes wg-blink { 50% { opacity: 0; } }
+
+/* 05+: unwritten projects, drawn as a stack of blank sheets under a dashed draft */
 .more-card {
   position: relative;
   isolation: isolate;   /* keeps both layers behind the text, even while .up animates */
@@ -1176,6 +1202,16 @@ a:focus-visible {
   .p3-b .tape--r { right: 16px; width: 64px; }
   .p3-b { margin-bottom: -36px; }
 
+  /* 04 */
+  .p4-body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 72px; }
+  .p4-screens { flex: 1 1 520px; min-width: 0; margin: 0; }
+  .p4-text { flex: 0 1 360px; padding-top: 8px; }
+  .p4-link { margin-bottom: 28px; }
+  .p4-link .tape { width: 80px; }
+  .p4-wires { width: 56px; height: 84px; }
+  .p4-solo { gap: 24px; width: 66%; }
+  .p4-note { font-size: 16px; }
+
   .h-project { margin-bottom: 14px; }
   .summary { margin-bottom: 24px; font-size: 20px; }
   .meta { gap: 16px; margin-bottom: 24px; padding-top: 16px; }
@@ -1331,6 +1367,8 @@ a:focus-visible {
   .p2-card { --d: .3s; }
   .p3-text { --d: .12s; }
   .p3-photos { --d: .28s; }
+  .p4-screens { --d: .12s; }
+  .p4-text { --d: .28s; }
   .wu-intro { --d: .15s; }
   .wu-body { --d: .3s; }
   .pull { --d: .25s; }

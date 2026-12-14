@@ -363,11 +363,55 @@
       </article>
 
       <!-- 04 -->
-      <article class="project project--more tick" data-rid="p4" aria-labelledby="p4-h">
-        <span class="proj-num up" aria-hidden="true">04+</span>
+      <article class="project project--four tick" data-rid="p4" aria-labelledby="p4-h">
+        <span class="proj-num up" aria-hidden="true">04</span>
+        <div class="p4-body">
+          <div class="p4-screens up">
+            <div class="p4-link">
+              <figure class="photo photo--filled p4-a">
+                <span class="tape tape--l" aria-hidden="true"></span>
+                <img src="assets/stm32-battleship-board-a.png" alt="Battleship on the first board: a 10 by 10 grid of shots at the enemy with 13 hits and one sunk ship, a yellow box aiming at square D2, and 7 seconds left in the turn." width="1280" height="1024" loading="lazy">
+                <figcaption>Battleship, board one: aiming</figcaption>
+              </figure>
+              <svg class="p4-wires" viewBox="0 0 56 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path d="M0 10 C28 10 28 30 56 30"/><path class="stroke-accent" d="M0 30 C28 30 28 10 56 10"/><path d="M0 50 H56"/>
+              </svg>
+              <figure class="photo photo--filled p4-b">
+                <span class="tape tape--r" aria-hidden="true"></span>
+                <img src="assets/stm32-battleship-board-b.png" alt="The second board at the same moment: its own fleet of five ships, with the same 13 hits and six misses marked on it, waiting for the other player." width="1280" height="1024" loading="lazy">
+                <figcaption>Battleship, board two: waiting</figcaption>
+              </figure>
+            </div>
+            <div class="p4-solo">
+              <figure class="photo photo--filled">
+                <img src="assets/stm32-gt-hero.png" alt="GT Hero mid-song: green, red and blue notes falling down four lanes toward the hit bar, with 12 hits, 2 misses and 18 notes left." width="1280" height="1024" loading="lazy">
+                <figcaption>GT Hero, mid-song</figcaption>
+              </figure>
+              <figure class="photo photo--filled">
+                <img src="assets/stm32-simon-says.png" alt="Simon Says at level 7: four square pads with the blue one lit, the last five presses, and the words Your turn." width="1280" height="1024" loading="lazy">
+                <figcaption>Simon Says, level 7</figcaption>
+              </figure>
+            </div>
+            <p class="p4-note">Screens drawn by the games’ own code, run on my Mac. Top: one Battleship match seen from both boards.</p>
+          </div>
+          <div class="p4-text up">
+            <p class="tags"><span class="tag">Academic</span><span class="tag">Team · Nov–Dec 2026</span></p>
+            <h3 id="p4-h" class="h-project">Three games on an STM32</h3>
+            <p class="summary">For WPI’s embedded systems course I made three games in C for a microcontroller, two of them with a lab partner. Simon Says came first, then a rhythm game that plays the Doom theme. The last is two-player Battleship: two boards run the same program and trade shots over three wires.</p>
+            <dl class="meta">
+              <div><dt>Built with</dt><dd>C · STM32H533RE Nucleo · UART · Timers and interrupts · ADC · PWM · CMake · Claude Code</dd></div>
+            </dl>
+            <p class="links"><a class="link-primary" href="writeups/stm32-games.pdf">Write-up →︎</a> <a class="link-primary" href="https://github.com/GraysonlJones/ECE2049-Labs">Code on GitHub →︎</a> <button class="wg-cursor" type="button" aria-label="Shall we play a game?" hidden></button></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="project project--more tick" data-rid="p5" aria-labelledby="p5-h">
+        <span class="proj-num up" aria-hidden="true">05+</span>
         <div class="more-card up">
           <p class="tags"><span class="tag">In the workshop</span></p>
-          <h3 id="p4-h" class="h-project">More builds, write-ups pending.</h3>
+          <h3 id="p5-h" class="h-project">More builds, write-ups pending.</h3>
           <p class="summary">I’ve finished more projects than the ones above. I just haven’t written them up yet. Write-ups are on the way. Until then, feel free to ask me about them.</p>
           <p class="links"><a class="link-primary" href="#contact">Ask me about them →︎</a></p>
         </div>
@@ -437,6 +481,13 @@
                   <span class="wu-meta"><span class="wu-kind">PDF</span><span class="wu-date">Oct 2026</span></span>
                   <span class="wu-title">Resume</span>
                   <span class="wu-sum">Education, experience and skills on one page. (Example entry.)</span>
+                </a>
+              </li>
+              <li class="wu-entry">
+                <a class="wu-open" href="writeups/stm32-games.pdf">
+                  <span class="wu-meta"><span class="wu-kind">PDF</span><span class="wu-date">Dec 2026</span></span>
+                  <span class="wu-title">Three games on an STM32</span>
+                  <span class="wu-sum">How Simon Says, GT Hero and two-board Battleship work, and what I’d fix next.</span>
                 </a>
               </li>
               <li class="wu-entry wu-entry--draft">

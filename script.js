@@ -157,6 +157,46 @@
   reader.querySelector('.wu-close').addEventListener('click', close);
 })();
 
+// Easter egg: the blinking cursor in project 04, or typing "joshua", opens the hidden games.
+// Nothing in games/ is downloaded until then.
+(function () {
+  var cursor = document.querySelector('.wg-cursor');
+  if (!cursor || typeof document.createElement('dialog').showModal !== 'function') return;
+  var loading;
+  var script = function (src) {
+    return new Promise(function (ok, fail) {
+      var s = document.createElement('script');
+      s.src = src; s.onload = ok; s.onerror = fail;
+      document.head.appendChild(s);
+    });
+  };
+  var style = function (href) {
+    return new Promise(function (ok, fail) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = href; l.onload = ok; l.onerror = fail;
+      document.head.appendChild(l);
+    });
+  };
+  var open = function () {
+    if (!loading) {
+      loading = Promise.all([style('games/games.css'), script('games/data.js')
+        .then(function () { return script('games/screens.js'); })
+        .then(function () { return script('games/games.js'); })
+        .then(function () { return script('games/battleship.js'); })
+        .then(function () { return script('games/terminal.js'); })]);
+    }
+    loading.then(function () { window.WG.open(); }, function () { loading = null; });
+  };
+  cursor.hidden = false;
+  cursor.addEventListener('click', open);
+  var typed = '';
+  document.addEventListener('keydown', function (e) {
+    if (e.key.length !== 1 || document.querySelector('dialog[open]')) return;
+    typed = (typed + e.key.toLowerCase()).slice(-6);
+    if (typed === 'joshua') open();
+  });
+})();
+
 // Under-construction notice: opens once per browser session. Remove at launch.
 (function () {
   var d = document.getElementById('uc');
